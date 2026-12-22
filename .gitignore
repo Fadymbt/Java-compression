@@ -1,0 +1,9 @@
+/build/
+/out/
+/target/
+*.class
+*.log
+.idea/
+*.iml
+.DS_Store
+._*
