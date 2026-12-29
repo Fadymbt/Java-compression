@@ -5,7 +5,9 @@ public class node {
     private node right;
     private int frequency;
     private String code;
+    private char myChar; // the character of a leaf
     private Vector<String> v = new Vector<>();
+    private Vector<Character> chars = new Vector<>();
 
     public String getCode() {
         return code;
@@ -45,6 +47,11 @@ public class node {
         frequency = f;
     }
 
+    node(int f, char c){
+        this(f, null, null);
+        myChar = c;
+    }
+
     public void postorder(node root){
         if(root !=null){
             postorder(root.left);
@@ -68,8 +75,8 @@ public class node {
     public void printLeaves(node root){
         if(root != null){
             if(root.getRight() == null && root.getLeft() == null){
-                System.out.println(root.getCode()+"  ");
                 v.add(root.getCode());
+                chars.add(root.myChar);
             }
             printLeaves(root.left);
             printLeaves(root.right);
@@ -79,6 +86,10 @@ public class node {
 
     public Vector<String> getV(){
         return v;
+    }
+
+    public Vector<Character> getChars(){
+        return chars;
     }
 
 }

@@ -7,3 +7,9 @@
 *.iml
 .DS_Store
 ._*
+
+# Files the programs write when run
+Dictionary
+Table.txt
+tags.txt
+text.txt

@@ -21,8 +21,14 @@ public class LZW_GUI extends JFrame {
         Vector<String> CompressionDictionary = new Vector<>();
         Vector<Integer> compressedData = new Vector<>();
 
-        for(int i = 0; i < 128; i++){
+        for(int i = 0; i < 256; i++){ // the dictionary starts with the 256 single characters (ASCII and Latin-1)
             CompressionDictionary.add(i,Character.toString((char)i));
+        }
+
+        for(int j = 0; j < data.length(); j++){
+            if(data.charAt(j) > 255){
+                throw new IllegalArgumentException("Only characters 0-255 are supported: " + data.charAt(j));
+            }
         }
 
         int counter;
@@ -45,12 +51,6 @@ public class LZW_GUI extends JFrame {
                 }
             }
         }
-//        for(int j = 128;j < 127 + compressedData.size(); j++){
-//            System.out.println(j+"     "+CompressionDictionary.elementAt(j));
-//        }
-//        for(int j = 0; j < compressedData.size(); j++){
-//            System.out.println(compressedData.get(j));
-//        }
         return compressedData;
     }
 
@@ -60,8 +60,11 @@ public class LZW_GUI extends JFrame {
         String tempData = "";
         String previous;
 
-        for (int i = 0; i < 128; i++) {
+        for (int i = 0; i < 256; i++) {
             CompressionDictionary.add(i, Character.toString((char) i));
+        }
+        if (tags.isEmpty()) {
+            return decompressedData;
         }
         previous = CompressionDictionary.elementAt(tags.elementAt(0));
         decompressedData +=previous;
@@ -131,7 +134,7 @@ public class LZW_GUI extends JFrame {
                 pw.close();
 
                 for(int i = 0; i < compressedData.size(); i++){
-                    temp += compressedData.elementAt(i).toString()+"  ";////////////////////////////////
+                    temp += compressedData.elementAt(i).toString()+"  ";
                 }
                 tags.setText(temp);
 

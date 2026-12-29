@@ -23,7 +23,6 @@ public class Huffman_GUI extends JFrame {
             object = v.elementAt(i);
             if( object.myChar == c){
                 t=i;
-                //System.out.println("t= "+t);
             }
             else{
                 continue;
@@ -39,7 +38,6 @@ public class Huffman_GUI extends JFrame {
             object = v.elementAt(i);
             if( object.code.equals(c)){
                 t=i;
-                //System.out.println("t= "+t);
             }
             else{
                 continue;
@@ -51,6 +49,9 @@ public class Huffman_GUI extends JFrame {
     public static String compress(String data){
 
         String compressedData = "";
+        if(data.isEmpty()){
+            return compressedData;
+        }
 
         Vector<pair> charFreq = new Vector<>();
         int counter = 0;
@@ -77,26 +78,25 @@ public class Huffman_GUI extends JFrame {
         pair sortObject = new pair();
         sortObject.sort(charFreq);
 
-        node temp1 = new node(charFreq.elementAt(0).freq,null,null);
-        for (int i=1;i<charFreq.size();i++){
-            node temp2 = new node(charFreq.elementAt(i).freq,null,null);
-            node temp3 = new node(temp1.getFrequency()+temp2.getFrequency(),temp1,temp2);
-            //System.out.println(temp1.getFrequency()+temp2.getFrequency());
-            temp1 = temp3;
+        // Build the tree: keep joining the two nodes with the lowest frequencies until one is left
+        Vector<node> nodes = new Vector<>();
+        for (int i=0;i<charFreq.size();i++){
+            nodes.add(new node(charFreq.elementAt(i).freq,charFreq.elementAt(i).myChar));
         }
-        temp1.setCode("");
+        while (nodes.size() > 1){
+            nodes.sort((a, b) -> a.getFrequency() - b.getFrequency());
+            node temp1 = nodes.remove(0);
+            node temp2 = nodes.remove(0);
+            nodes.add(new node(temp1.getFrequency()+temp2.getFrequency(),temp1,temp2));
+        }
+        node temp1 = nodes.elementAt(0);
+        temp1.setCode(charFreq.size() == 1 ? "0" : ""); // a single character still needs one bit
         temp1.addNodeCode(temp1);
-        Vector<String> codeVector = new Vector<>();
-         temp1.printLeaves(temp1);
-         codeVector=temp1.getV();
-        System.out.println(codeVector.size());
+        temp1.printLeaves(temp1);
+        Vector<String> codeVector = temp1.getV();
+        Vector<Character> charVector = temp1.getChars();
         for(int i = 0; i < codeVector.size(); i++ ){
-            charFreq.elementAt(i).code=codeVector.elementAt(i);
-        }
-        for(int i = 0; i < charFreq.size(); i++){
-            pair o=charFreq.elementAt(i);
-
-            System.out.println(o.freq+"  "+o.myChar+"  "+o.code);
+            charFreq.elementAt(indexof(charFreq,charVector.elementAt(i))).code=codeVector.elementAt(i);
         }
         for(int i = 0; i < data.length(); i++){
             compressedData+= charFreq.elementAt(indexof(charFreq,data.charAt(i))).code;
@@ -144,7 +144,6 @@ public class Huffman_GUI extends JFrame {
            text+=myDictionary.elementAt(indexof(myDictionary,tags.substring(i,counter))).myChar;
            i=counter-1;
         }
-        System.out.println(text);
         return text;
     }
 
@@ -208,7 +207,6 @@ public class Huffman_GUI extends JFrame {
                 }
 
                 DataToDecompress=input.nextLine();
-                System.out.println(DataToDecompress);
                 String newDecompressedData="";
                 newDecompressedData+= decompress(DataToDecompress);
                 tags.setText(newDecompressedData);

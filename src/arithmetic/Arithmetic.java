@@ -85,10 +85,6 @@ public class Arithmetic
             temp = temp+myData.elementAt(i).getFreq();
         }
 
-//        for(int i = 0; i < myData.size(); i++){
-//            System.out.println(myData.elementAt(i).getMyChar()+" "+myData.elementAt(i).getFreq()+" "+myData.elementAt(i).getLowRange()+" "+myData.elementAt(i).getHighRange());
-//        }
-
         double oldLower = 0;
         double oldHigher = 1;
         for(int i = 0; i < data.length();i++){
@@ -101,7 +97,6 @@ public class Arithmetic
             oldLower = newLower;
             oldHigher = newHigher;
         }
-//        System.out.println(oldLower+"  " + oldHigher);
 
         double myTag = tagCompression(oldHigher,oldLower);
 
@@ -121,7 +116,7 @@ public class Arithmetic
             e.printStackTrace();
         }
         for(int i = 0; i < myData.size(); i++){
-            pw.println(myData.elementAt(i).getMyChar()+" "+myData.elementAt(i).getFreq()/*+" "+myData.elementAt(i).getLowRange()+" "+myData.elementAt(i).getHighRange()*/);
+            pw.println(myData.elementAt(i).getMyChar()+" "+myData.elementAt(i).getFreq());
         }
         pw.close();
 
@@ -171,19 +166,18 @@ public class Arithmetic
             temp1 = temp1+myData.elementAt(i).getFreq();
         }
 
-        for(int i = 0; i < myData.size(); i++){
-            System.out.println(myData.elementAt(i).getMyChar()+" "+myData.elementAt(i).getFreq()+" "+myData.elementAt(i).getLowRange()+" "+myData.elementAt(i).getHighRange());
-        }
-
         double oldLower = 0;
         double oldHigher = 1;
         for(int i = 0; i < count;i++){
             double code = (result-oldLower)/(oldHigher-oldLower);
             int j;
             for( j= 0; j < myData.size(); j++){
-                if(code < myData.elementAt(j).getHighRange() && code > myData.elementAt(j).getLowRange()){
+                if(code < myData.elementAt(j).getHighRange() && code >= myData.elementAt(j).getLowRange()){
                     break;
                 }
+            }
+            if(j == myData.size()){
+                j = myData.size() - 1; // rounding can put the code just above the end of the last range
             }
             s+=myData.elementAt(j).getMyChar();
             double newLower;

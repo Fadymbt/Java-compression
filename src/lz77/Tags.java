@@ -2,6 +2,10 @@ import java.util.ArrayList;
 
 public class Tags {
 
+    // Marks a tag with no next character (the match ran to the end of the text).
+    // It is not a space, so the text itself may contain spaces.
+    public static final char NO_CHAR = '\0';
+
     private int pointer;
     private int length;
     private char next_char;
@@ -63,7 +67,7 @@ public class Tags {
                 tag.setPointer(i - j);
                 tag.setLength(CountRepeated);
                 if (text.length() - temp == tag.getLength()) {
-                    tag.setNext_char(' ');
+                    tag.setNext_char(NO_CHAR);
                 } else {
                     tag.setNext_char(text.charAt(i));
                 }
@@ -89,7 +93,7 @@ public class Tags {
                     text.add(text.get(text.size() - j));
                     CountRepeated--;
                 }
-                if (tag.getNext_char() != ' ') {
+                if (tag.getNext_char() != NO_CHAR) {
                     text.add(tag.getNext_char());
                 }
             }
